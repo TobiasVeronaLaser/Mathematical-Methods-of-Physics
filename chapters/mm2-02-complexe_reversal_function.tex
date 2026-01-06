@@ -13,7 +13,7 @@ Beispiel: $f(z) = z^2$, $f(z)=e^z$
 
 \underline{Beispiel:} $f(z) = z^2$ ist \underline{eindeutig}, aber nicht \underline{injektiv}.
 
-\underline{surjektiv:} für $f:z\in D\subset\mathbb{C} \rightarrow w\in W \subset \mathbb{C}$ gitl: fpr jedes $w \in W$ existiert ein $z \in D$, sodass $f(z) = w$. -> dann existiert eine umkehrfunktion $f^{-1}: W \rightarrow D$, die ebenfalls eindeutig ("wohldefniert") ist.
+\underline{surjektiv:} für $f:z\in D\subset\mathbb{C}  \to w\in W \subset \mathbb{C}$ gitl: fpr jedes $w \in W$ existiert ein $z \in D$, sodass $f(z) = w$. -> dann existiert eine umkehrfunktion $f^{-1}: W  \to D$, die ebenfalls eindeutig ("wohldefniert") ist.
 
 (\underline{Bijektiv: sowohl injektiv als auch surjektiv}).
 
@@ -31,15 +31,15 @@ $f(z) = e^z = w$ mit$w := |w| (\cos(\alpha) + i \sin(\beta))$ mit $\alpha := \ps
     =& |w|(\cos(\psi)+ i \sin(\psi))
 \end{align*}
 
-\underline{Abbldung:} $z \rightarrow w = e^z = e^x (\cos(y)+i\sin(y))$
+\underline{Abbldung:} $z  \to w = e^z = e^x (\cos(y)+i\sin(y))$
 
 Exemplarisch: eine vertikale Gerade in $D \subset \mathbb{C}$ mit $Re(z) = x :=$ konstant f+r ein $x\in\mathbb{R}$
 
 \includegraphics[height=2.5cm]{mm2-02/01.png}
 
-$\rightarrow$ Abbildung auf $W$?
+$ \to$ Abbildung auf $W$?
 
-$\rightarrow$ Kreis um $0$ mit Radius $e^x$:
+$ \to$ Kreis um $0$ mit Radius $e^x$:
 
 \includegraphics[height=2.5cm]{mm2-02/02.png}
 
@@ -118,13 +118,13 @@ $rightarrow$ Für welche $z\in\mathbb{C}$ gilt: $t^n = w$ ? $\Leftrightarrow$ "$
 
 $\implies z_k = \sqrt[n]{|w|}   \exp(i\frac{\alpha+2 \pi k}{n})$ mit $k \in \{0, 1, ... n - 1\}$
 
-d.h. obwohl $w = |w|(\cos\alpha + i \sin\alpha):=|w|(\cos(\alpha+2\pi k) + i \sin(\alpha+2\pi k))$ ist $\sqrt[n]{w}$ \underline{nicht} eindeuting, sondern mehrwertig $\rightarrow$ $z_k$.
+d.h. obwohl $w = |w|(\cos\alpha + i \sin\alpha):=|w|(\cos(\alpha+2\pi k) + i \sin(\alpha+2\pi k))$ ist $\sqrt[n]{w}$ \underline{nicht} eindeuting, sondern mehrwertig $ \to$ $z_k$.
 
 Für $w := 1$: n-te "Einheitwurzeln": $E_n = \exp(2\pi o \frac{k}{n})$ mit $k \in {0,1, ..., n-1}$
 
 $\implies z_k=\sqrt[n]{|w|}\exp(i\frac{\alpha}{n})E_n(k)$
 
-\underline{Allgemeinen}: $z\rightarrow z^n$ für $n\in\mathbb{n}, n\geq 2$ auf $\mathbb{C}$ \underline{nicht} injektiv.
+\underline{Allgemeinen}: $z \to z^n$ für $n\in\mathbb{n}, n\geq 2$ auf $\mathbb{C}$ \underline{nicht} injektiv.
 
 \underline{Einschränkung} auf Sektor $\{z \in \mathbb{C}| z = |z|e^{i\alpha} \text{ mit } -\frac{\pi}{n} < \alpha < \frac{\pi}{n}\}$ \underline{injektiv}
 
@@ -134,13 +134,13 @@ Mehrdeutigkeit der Wurzelfunktion: Darstellung durch "Riemann'sche Blätter".
 
 \underline{Beispiel:} $w=f(z):=\sqrt{z} = \sqrt{|z|}e^{i\frac{\alpha + 2 \pi k}{2}}$ mit $k\in{0, 1}$ und $w := |w| e ^ {i \psi}$
 
-$\rightarrow$ \underline{Hauptzweig:} $k:=0 \Leftrightarrow$ Umkehrfunktion eindeutig.
+$ \to$ \underline{Hauptzweig:} $k:=0 \Leftrightarrow$ Umkehrfunktion eindeutig.
 
 \includegraphics[height=2.5cm]{mm2-02/06.png}
 
-Für $\alpha = 0 + \epsilon \implies \psi = 0 + \epsilon \stackrel{\epsilon \rightarrow 0}{\implies} \cos\psi = +1$, $\sin\psi = 0$
+Für $\alpha = 0 + \epsilon \implies \psi = 0 + \epsilon \stackrel{\epsilon  \to 0}{\implies} \cos\psi = +1$, $\sin\psi = 0$
 
-aber $\alpha = 2\pi - \epsilon \implies \psi = \pi - \epsilon \stackrel{\epsilon \rightarrow 0}{\implies} \cos\psi = -1$, $\sin\psi = 0$
+aber $\alpha = 2\pi - \epsilon \implies \psi = \pi - \epsilon \stackrel{\epsilon  \to 0}{\implies} \cos\psi = -1$, $\sin\psi = 0$
 
 $\implies \lim\limits_{y\downarrow 0} \sqrt{x+i y} = \sqrt{x} = -\lim\limits_{y\uparrow 0} \sqrt{x + i y}$
 
@@ -158,7 +158,7 @@ $\ln z = \ln |z| + i \arg z + i 2 \pi n =: \ln |z| + i \alpha_0 + i 2 \pi n$, $n
 
 Für $a\in \mathbb{C}$, $z\in \mathbb{C}^-$:
 
-$P_a: z \rightarrow r^\alpha := \exp(a \ln z) \Leftrightarrow$ \underline{Hauptzweig}
+$P_a: z  \to r^\alpha := \exp(a \ln z) \Leftrightarrow$ \underline{Hauptzweig}
 
 \underline{Beispiel:} $i^i = \exp(i\ln i) = \exp(i\ln |i| + i i \arg i) = \exp(0+ i^2 \frac{\pi}{2}) = \exp(-\frac{pi}{2})$
 

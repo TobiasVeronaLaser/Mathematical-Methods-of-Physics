@@ -26,17 +26,17 @@ $\implies \oint\limits_c f(z) dz = 0$
 
 $\implies \oint\limits_{C_{R>1}(0)} f(z) dz = -\oint\limits_{C_2} f(z) dz =
 -\oint\limits_{C_\epsilon(-1)} f(z) dz -\oint\limits_{C_\epsilon(+1)} f(z) dz +
-\lim\limits_{\epsilon \rightarrow 0} \int\limits_{+1}^{-1} f(x - i \epsilon) dx +
-\lim\limits_{\epsilon \rightarrow 0} \int\limits_{-1}^{+1} f(x + i \epsilon) dx
+\lim\limits_{\epsilon  \to 0} \int\limits_{+1}^{-1} f(x - i \epsilon) dx +
+\lim\limits_{\epsilon  \to 0} \int\limits_{-1}^{+1} f(x + i \epsilon) dx
 (+\int\limits_{+1\Leftrightarrow r} f(z) dz)$
 
-1: $C_\epsilon(+1):$ $f(z)?\frac{z + 1}{z - 1} \stackrel{z \rightarrow +1}{\approx} \ln(2) - \ln(z - 1)$ ($z\neq 1$)
+1: $C_\epsilon(+1):$ $f(z)?\frac{z + 1}{z - 1} \stackrel{z  \to +1}{\approx} \ln(2) - \ln(z - 1)$ ($z\neq 1$)
 
-$\oint\limits_{c_\epsilon(1)} \ln(z-1) dz = [z := 1 + \epsilon e^{it}] = \int\limits_0^{2\pi} \ln(\epsilon e^{it}) \epsilon i e^{it} dt \approx \int\limits_0^{2\pi} O(\epsilon\ln\epsilon) dt \rightarrow 0$
+$\oint\limits_{c_\epsilon(1)} \ln(z-1) dz = [z := 1 + \epsilon e^{it}] = \int\limits_0^{2\pi} \ln(\epsilon e^{it}) \epsilon i e^{it} dt \approx \int\limits_0^{2\pi} O(\epsilon\ln\epsilon) dt  \to 0$
 
 wobei $\ln(\epsilon e^{it}) = \ln|\epsilon e^{it}| + it + \ln(\epsilon) + it$
 
-$\lim\limits_{\epsilon \rightarrow 0} \epsilon \ln(\epsilon) = \lim\limits_{\epsilon \rightarrow 0} \frac{\ln(\epsilon)}{\frac{1}{\epsilon}} \stackrel{\text{l'Hospital}}{=} \lim\limits_{\epsilon \rightarrow 0} \frac{\frac{1}{\epsilon}}{-\frac{1}{\epsilon^2}} = \lim\limits_{\epsilon \rightarrow 0} - \epsilon \rightarrow 0$
+$\lim\limits_{\epsilon  \to 0} \epsilon \ln(\epsilon) = \lim\limits_{\epsilon  \to 0} \frac{\ln(\epsilon)}{\frac{1}{\epsilon}} \stackrel{\text{l'Hospital}}{=} \lim\limits_{\epsilon  \to 0} \frac{\frac{1}{\epsilon}}{-\frac{1}{\epsilon^2}} = \lim\limits_{\epsilon  \to 0} - \epsilon  \to 0$
 
 2. $C_{\epsilon}:\int\limits_{C_\epsilon(-1)}f(z)d(z)\approx\oint\limits_{C_\epsilon(-1)}\ln(z+1)-\ln(-z)$ ($z\neq-1$)
 
@@ -46,7 +46,7 @@ tragen nichts bei.
 
 $\implies \oint\limits_{C_{R>1}(0)} f(z)dz$ hängt nur von Differenz der Funktionswerte entlang des Schnitts ab.
 
-$\implies \oint\limits_{C_{R>1}(0)} f(z)dz = ... = \lim\limits_{\epsilon\rightarrow 0}\int\limits_{-1}^{+1} [f(x+i\epsilon)] - f(x-i\epsilon) dx$
+$\implies \oint\limits_{C_{R>1}(0)} f(z)dz = ... = \lim\limits_{\epsilon \to 0}\int\limits_{-1}^{+1} [f(x+i\epsilon)] - f(x-i\epsilon) dx$
 
 \includegraphics[height=2.5cm]{mm2-08/04.png}
 
@@ -93,7 +93,7 @@ $\implies \oint\limits_{C_{R>1}(0)} \ln(\frac{z+1}{z-1}) dz = -\int\limits_{-1}^
 
 \subsubsection{Unendliche Schnitte}
 
-\paragraph{Beispiel} $\int\limits_{0}^{\infty} \frac{\sqrt{x}}{1+^2} dx = ? \Leftrightarrow \oint\limits_{C_{R\rightarrow \infty}} \frac{\sqrt{z}}{1+z^2} dz$, wobei $\frac{\sqrt{x}}{1+x^2} \stackrel{R\rightarrow\infty}{\rightarrow} \frac{x^{\frac{1}{2}}}{x^2} = x^{-\frac{3}{2}}$
+\paragraph{Beispiel} $\int\limits_{0}^{\infty} \frac{\sqrt{x}}{1+^2} dx = ? \Leftrightarrow \oint\limits_{C_{R \to \infty}} \frac{\sqrt{z}}{1+z^2} dz$, wobei $\frac{\sqrt{x}}{1+x^2} \stackrel{R \to\infty}{ \to} \frac{x^{\frac{1}{2}}}{x^2} = x^{-\frac{3}{2}}$
  störker als $\frac{1}{}$ abfällt.
 
 \includegraphics[height=2.5cm]{mm2-08/11.png}
@@ -102,7 +102,7 @@ $C_\epsilon(0)$: $t(z):=\epsilon e^{it}$ mit $t\in[0, 2\pi)$:
 
 $\oint\limits_{C_\epsilon} \frac{\sqrt{z}}{1+z^2} dz = \int\limits_{0}^{2\pi} \frac{\sqrt{\epsilon e^{it}}}{1+(\epsilon e^{it})} i\epsilon e^{it} dt = i e^{\frac{3}{2}}\int\limits_{0}^{2\pi} \frac{e^{r i \frac{1}{2} t}}{1 + \epsilon^2 e^{2i t}} dt$
 
-$\rightarrow 0$ für $\epsilon \rightarrow 0$
+$ \to 0$ für $\epsilon  \to 0$
 
 $\int\limits_{0}^{\infty} \frac{\sqrt{x}}{1+x} dx \widehat{=} \int\limits_{0}^{\infty} \frac{\sqrt{z}}{1 + z^2} dz$
 
@@ -118,6 +118,6 @@ $\operatorname{Res}[\frac{\sqrt{z}}{1+z^2}]_{z = -i} = \frac{\sqrt{-i}}{2i} = \f
 
 wobei Hauptwert: $\sqrt{\pm i} = \sqrt{|i|} e^{\pm i \frac{\pi}{2}} = \cos(\pm\frac{\pi}{2}) + i \sin(\pm\frac{\pi}{2}) = \frac{1}{\sqrt{2}}(1 \pm i)$
 
-und $\operatorname{Res}[\frac{\sqrt{z}}{(z + i)(z - i)}]_{z = \pm i} = \lim\limits_{z\rightarrow \pm i} (z \pm i)\frac{\sqrt{z}}{(z + 1)(z - i)} = \frac{\sqrt{\pm i}}{2 i}$
+und $\operatorname{Res}[\frac{\sqrt{z}}{(z + i)(z - i)}]_{z = \pm i} = \lim\limits_{z \to \pm i} (z \pm i)\frac{\sqrt{z}}{(z + 1)(z - i)} = \frac{\sqrt{\pm i}}{2 i}$
 
 $\implies \int\limits_{0}^{\infty} \frac{\sqrt{x}}{1 + x^2} dx = \frac{1}{2} 2 \pi i [\frac{\sqrt{2}}{4i}(1 + i) + \frac{\sqrt{2}}{4 i}(1 - i)] = \frac{1}{2}\sqrt{2}\pi$

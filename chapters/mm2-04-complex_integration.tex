@@ -1,0 +1,37 @@
+\subsection{Komplexe Integration}
+
+\subsubsection{Kurvenintregral:} Sei $f:G\in\mathbb{C} \rightarrow \mathbb{C}$ eine eindeutige stetige Funktion, ie Längs einer Kruve $C$ in der komplexen Ebene definiert ist, dann gilt:
+
+$\int\limits_{C} f(z) dz := \int\limits_{C} [u(x,y)+iv(x,y)][dx+idy] = \int\limits_{C} [u(x,y) dx - v(x,y)dy] + i \int\limits_{C} [v(x,y) dx + u(x,y) dy]$
+
+\subsubsection{Parametrisierung}von $C: z(t)$ in $t\in[a,b]$ stetig differenzierbar, mit $a,b \in \mathbb{R}$
+
+$\implies \int\limits_{C} f(z) dz = \int\limits_{a}^{b} f(z(t)) \dot z dt = \int\limits_{a}^{b} F'(z(t)) \dot z dt = \int\limits_{a}^{b} \frac{dF(z(t))}{dt} dt = \int\limits_{a}^{b} dF = F(z(b)) - F(z(a))$
+
+mit holomorpher \underline{Stammfunktion} $F$ von $f$ wenn $F'(z) = \frac{dF}{dz} =: f(z)$ als Abletung existiert.
+
+\includegraphics[height=2.5cm]{mm2-04/01.png}
+
+\subsubsection{Cauchy's Integralsatz:}
+
+Sei $f:G\in\mathbb{C} \to \mathbb{C}$ holomorph in einem offenen enfach zusammenhängenden Gebiet $G$, dann gilt: $\oint\limits_{C} f(z) dz = $ Für jede in $G$ liegende \underline{einfach gschlossene} Kurve $G$.
+
+\subsubsection{Folgerung aus Cauchy's Integralsatz:}
+
+Sei $f$ holomorph in einem einfach zusammenhängenden Genet $G$, dann seien $z_0$ und $z_1$ zwe Punkte innerhalb $G$. Dann ist as Kurvenintegral $\int\limits_{z_0}^{z_1} f(z) dz$ unabhängig vom Weg $C$, längs essen wir die Punkte $z_0$ und $z_1$ (innerhalb G) verbinden.
+
+\includegraphics[height=2.5cm]{mm2-04/02.png}
+
+\subsubsection{Beweis zu Cauchy's Integralsatz}
+
+\subsubsection{Bespiele für Kurvenintegrale:} geschlossene Kurven:
+
+\subsubsection{Beispiel für Wegunabhängigkeit:}
+
+\subsubsection{Gegenbeispiel}
+
+\subsubsection{Mehrfach zusammenhängende Gebiete}
+
+\subsubsection{Cauchy's Integralformel:}
+
+Sei F holomorph

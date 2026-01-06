@@ -1,0 +1,88 @@
+\subsection{Komplexe Ableitung}
+
+Existiert für eine eindeutige komplexe Funktion $f:G\in \mathbb{C}  \to \mathbb{C}$ an einem Punkt $z_0 \in G$ der Limes
+
+$\lim\limits_{h \to 0} \frac{f(z_0 + h) - f(z_0)}{h}=:f'(z_0) = \frac{df}{dz}|_{z=z_0}$ mit $h \in \mathbb{C}$ 
+
+so heißt er Ableitung von $f$ an der Stelle $z_0$.
+
+Der Grenzwert ist unabhöngig vom Weg zu nehmen.
+
+Wenn $f,g$ differenzierbar, gilt: 
+
+$(\alpha f + g)' =\alpha f' + g'$ für $\alpha=$const$\in\mathbb{C}$
+
+$(fg)'=f'g +fg'$
+
+$(\frac{f}{g})'=\frac{1}{g^2}(f'g-fg')$ für $g \neq 0$
+
+\subsubsection{Kriterium für Differenzierbarkeit:} Cauchy-Riemann DGLen
+
+$w=f(z) = u(x,y) + i v(x,y)$, $z=x+iy$
+
+$\frac{dw}{dz}|_{z_0}=\frac{df(z)}{z}|_{z_0}=\lim\limits_{h \to 0} \frac{f(z_0+h)-f(z_0)}{h}=[h:=h_x+ih_y]=$
+
+$ = \lim\limits_{h_x  \to 0, h_y  \to 0} \frac{u(x_0 + h_x, y_0 + h_y) + i v(x_0 + h_x, y_0 + h_y) - u(x_0, y_0) - i v(x_0, y_0)}{h_x + i h_y}$
+
+\underline{Wege:}
+\begin{enumerate}
+    \item Längs imaginäre Achse: $h_x=0, h_y \to0: \frac{df}{dz}|_{h_x=0} = ... = \frac{1}{i}\frac{\partial u(x_0, y_0)}{\partial y}+\frac{\partial v(x_0, y_0)}{\delta y}$
+    \item Längs reeller Achse: $h_x=0, h_y \to0: \frac{df}{dz}|_{h_y=0} = ... = \frac{\partial u(x_0, y_0)}{\partial x} + i \frac{\partial v(x_0, y_0)}{\delta x}$
+\end{enumerate}
+
+$\implies$Grenzwert \underline{unabhängig}  vom Weg, wenn: $\partial_x u = \partial_y v$ un $\partial_x v = -\partial_y u$ (notwendiges Kriterium).
+
+\subsubsection{Analystische Funktionen:} Holomorphie
+
+$f:G \in \mathbb{C}  \to \mathbb{C}$ heißt holomorph* im Gebit $G$, wenn an jedem Punkt von G ie Ableitung existiert. (* holomorph: auch "analytisch", "regulär", "regulär analytisch"). Eine komplexe Funktion $f : z = x + i y  \to w = f(z) = u(x,y) + i v(x,y)$ ist genau dann holomorph, wenn $u(x,y)$ und $v(x,y)$ (als reellwertige Funktionen) stetig partiell differenzierbar sind und die CR-DGLen $\partial_x u = \partial_y v$ und $\partial_x v = - \partial_y u$ erfüllt sind.
+
+Es gibt dann: $\frac{df}{dz} = (\partial_x u) + i (\partial_x v) = (\partial_y v) - i (\partial_y u) \implies \partial_z f := \frac{1}{2}(\partial_x - i \partial_y) f$
+
+($\partial_z^*:=\frac{1}{2}(\partial_x p i \partial_y)f = 0$)
+
+\underline{Beispiele} $f(z) =z^2$
+
+\begin{enumerate}
+    \item $f'(z) = \lim\limits_{h \to 0} \frac{f(z+h)-f(z)}{h} = \lim\limits_{h \to 0} \frac{(z+h)^2-z^2}{h} = \lim\limits_{h \to 0} \frac{h^2+2hz}{h}=\lim\limits_{h \to 0} (h+2z) = 2z$
+    
+    $ \stackrel{\text{C.R.}}{\implies} f(z)$ ist holomorph. 
+
+    \item $f(z)= (x+iy)^2 = (x^2+y^2) + i(2xy) := u+iv$
+    
+    $\implies \partial_x u = 2x$, $\partial_y v = 2x$, $\partial_y u = - 2 y$ $\partial_X v = 2 y$
+
+    $\implies \frac{d}{dz} z^2 = 2x + i 2y = 2(x + iy) = 2z$
+\end{enumerate}
+
+(auch: $f(z) = z$ analytisch, $\frac{d}{dz}z = 1$.)
+
+\underline{Gegenbeispiel:}
+
+$f(z) = z^* = x - i y$
+
+$\lim\limits_{h \to 0} \frac{(z+h)^{*} - z^{*}}{h}=\lim\limits_{h_x \to 0, h_y \to 0} \frac{(x + iy + h_x + i h_y)^{*} - (x + iy)^{*}}{h_x + i h_y}$
+
+$\lim\limits_{h_x \to 0, h_y \to 0} \frac{x - i y + h_x - i h_y - x + i y}{h} = \lim\limits_{h_x \to 0, h_y \to 0} \frac{h_x - i h_y}{h_x + i h_y}$
+
+\begin{enumerate}
+    \item $h_y = 0, h_x \to 0$: $\lim\limits_{h_y\to 0} \frac{h_x}{h_X} = 1$
+    \item $h_x = 0, h_y \to 0$: $\lim\limits_{h_x\to 0} \frac{-ih_x}{ih_X} = -1$
+\end{enumerate}
+
+$\implies$ \underline{nicht} wegunabhängig ! $\implies f(z) = z^*$ ist \underbar{nicht} holomorph.
+
+\subsubsection{Regeln:}
+
+$\frac{d}{dz} z^n= n z$
+
+\subsection{Definition:} Lösungender Laplace-Gleichung $\Delta \phi = 0$ heißen "\underline{harmonische Funktonen}".
+
+wobei $\delta \phi(\vec{r}) := \nabla^2\phi(\vec{r}) = (\partial_x^2+\partial_y^2 + \partial_z^2)\phi(\vec{r})$: in 2D: $\delta_{2D}:=\partial_x^2+\partial_b^2$
+
+\underline{Bemerkung:} Real- und Imagniärteil holomorpher Funktionen in $\mathbb{C}$ sind "harmonisch" (bzw. harmonusch konjugiert)
+
+\underline{Beweis:}
+
+()
+
+\paragraph{Eine} holomorphe Funktion $f:G\in\mathbb{C} \to \mathbb{C}$ mit $f'\neq 0$ in $G$stellt eine \underline{konforme Abbldung} von der $z-$ ind e $w-$Ebene dar, d..h. diese Abbldung ist \underline{winkeltreu}
