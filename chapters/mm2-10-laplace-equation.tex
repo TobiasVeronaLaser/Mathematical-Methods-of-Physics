@@ -1,1 +1,82 @@
 \subsection{Laplacegleichung}
+\subsubsection{Elliptische PDGen}
+"Einfachste" elliptische PDG: \underline{\underline{Laplace-Gleichung}} ind 2D:
+\begin{align*}
+    \Delta u = \partial_x^2 u = 0 \Leftrightarrow \alpha u_{xx} + \gamma u_{yy} = 0, \beta = 0 \implies \beta^2 - \alpha \gamma = -1 < 0
+\end{align*}
+$\implies$ elliptisch. Z.B. erhalten als Spezialfall von ...
+\begin{itemize}
+    \item stationärer (parabolischer) Diffusions-Gleichung 
+        \begin{align*}
+            \partial_t u = \vec{\nabla} a \vec{\nabla} u
+        \end{align*}
+        im Fall 
+        \begin{align*}
+            \partial_t u \equiv 0
+        \end{align*}
+        und
+        \begin{align*}
+            a = \text{konstant}
+        \end{align*}
+    \item Poisson-Gleichung
+        \begin{align*}
+            \vec{\nabla} \epsilon \vec{\nabla} \Phi = \rho
+        \end{align*}
+        Für 
+        \begin{align*}
+            \epsilon = \text{konstant}
+        \end{align*}
+        und
+        \begin{align*}
+            \rho = 0
+        \end{align*}
+        ("inhomogene Laplace-Gleichung")
+\end{itemize}
+im Allgemeinen: 3D mit Rand\underline(Fläche)
+\subsubsection{Dirichlet'sches Randwertproblem} (DRWP):
+\begin{align*}
+    u|_C=g(x)
+\end{align*}
+stetig auf Rand C gegeben $\implies$ Lösung für $u$ in $G$ ? $\implies$ Existenz einer Lösung ??\\
+Spezialfall: Sei 
+\begin{align*}
+    z(\vec{x})|_C = g(x) \equiv a = \text{konstant}
+\end{align*}
+homogen auf ganz $C \implies$ sicher ist
+\begin{align*}
+    u(\vec{x}) = a
+\end{align*}
+in $G$ eine Lösung, da
+\begin{align*}
+    \Delta a = 0
+\end{align*}
+Für 
+\begin{align*}
+    g(x)|_C\neq \text{konstant}
+\end{align*}
+Existenz nur für spezielle Fälle beweisbar; auch Gegenbeispiel Konstruierbar.\\
+\underline{\textbf{Lösung der Laplace-Gleichung heißen "harmonscihe Funktionen".}}\\
+\underline{Bemerkung}: Real- und Imaginärteil holomorpher Funktionen in $\mathbb{C}$, welche die Cauchy-Riemann-DGL erfällen, sind "harmonisch":
+\begin{align*}
+    \partial_x u =\partial_y v, \partial_y u = - \partial_x v \implies \partial_x^2 u = \partial_{xy} v, \partial_y^2 u = -\partial_{x y} v \implies \Delta u & = 0\\
+    \partial_y^2 v = \partial_{x y} u, \partial_x^2 v = -\partial_{x y} u \implies \Delta v &= 0
+\end{align*}
+\subsubsection{Eindeutigkeit} der Lösung der Laplace-Gleichung als DRWP:
+Sei $g(\vec{x})|_C$ als Randbedingung vorgegeben $\implies$ ist $\Delta u$ auf $G$ eindeutig??\\
+\underline{Annahme:} Es existiert zwei verschiedene, zweimal stetig differenzierbare Funktionen $u_1(\vec{x})$ und $u_2(\vec{x})$ in $G$ mit den selben Dirichlet-Randbedingungen
+\begin{align*}
+    u_1(\vec{x})|_C = g(x)
+\end{align*}
+und
+\begin{align*}
+    u_2(\vec{x})|_C = g(x)
+\end{align*}
+welche beide die Laplace-Gleichung
+\begin{align*}
+    \Delta u_1=0
+\end{align*}
+und 
+\begin{align*}
+    \Delta u_2=0
+\end{align*}
+erfüllen.
