@@ -1,1 +1,143 @@
-\subsection{Partielle Differentialgleichungen}
+\subsection{PDGen: Partielle Differentialgleichungen}
+\begin{itemize}
+    \item Physik z.B. Systeme von Punktmassen $\rightarrow$ Newton: 
+    \begin{align*}
+        m \ddot{x} = F(x, t)
+    \end{align*}
+    oder stationäre Schrödingergleichung in 1D $\rightarrow$ \underline{gewöhnliche} Differential-Gleichungen (GDGen)
+    \item Physik z.B. koninuierliche Feldtheorien $\rightarrow$ \underline{PDGen} (Elektrodynamik, Koninuumsmechanik, Wellen-Quantenmechanik, ...) $\leftrightarrow$ i.a. mit Zeit- und (räumlichen) Ortsableitungen.
+\end{itemize}
+\subsubsection{PDGen}
+\begin{itemize}
+    \item DGen mit Ableitungen nach mehreren Variablen
+    \item Ordnung ist die höchste Ableitung
+\end{itemize}
+\underline{Häufig} in der Physik: \underline{PDGen 2. Ordnung}, \underline{z.B.} mit 2 Variablen:
+\begin{align*}
+    F(u, x, y, u_x, u_y, u_{xx}, u_{xy}, u_{yy}) = 0
+\end{align*}
+mit 
+\begin{align*}
+    u_x \equiv \frac{\partial u}{\partial x} \equiv \partial_x u
+\end{align*}
+usw. bzw.: 
+\begin{align*}
+    \alpha u_{xx} + \beta u_{xy} \gamma u_{yy} = h \Leftrightarrow u = u(x, y) \in \mathbb{R}
+\end{align*}
+mit
+\begin{align*}
+    h=h(x, y, u, u_x, u_y) \in \mathbb{R}
+\end{align*}
+mit höchstens 1. Ableitung (bei PDG 2. Ordnung) $\rightarrow$ "homogene" DGL wenn $h(u,u_x,u_y)$ nicht explizit von $x,y$ abhängt
+
+\subsubsection{Klassifikation von PDGen 2. Ordnung:}
+\begin{enumerate}
+    \item $\alpha, \beta, \gamma \in \mathbb{R}$ konstant: "lineare PDG mit konstanten Koeffizienten"
+    \item $\alpha(x, y), \beta(x, y), \gamma(x, y) \in \mathbb{R}$: "lineare PDG" ("mit variablen Koeffizienten") 
+    \item $\alpha(x, y, u), \beta(x, y, u), \gamma(x, y, u) \in \mathbb{R}$: "nicht-lineare PDG"
+\end{enumerate}
+Beispiele für \underline{\underline{nicht}lineare} PDGen: 
+\begin{itemize}
+    \item Navier-Stokes Gleichung (Fluide):
+        \begin{align*}
+            \partial_t \vec{u} + \vec{u} \vec{\nabla} \vec{u} = -\frac{1}{\rho} \vec{\nabla} p + \vec{f} + \nu \vec{\nabla}^2 \vec{u}
+        \end{align*} 
+    \item Gross-Pitaevskii Gleichung (QM, BEC): 
+        \begin{align*}
+            i \partial_t \psi = (-\frac{1}{2} \vec{\nabla}^2 + V(x) + g |\psi|^2) \psi
+        \end{align*}
+    \item Korteweg-de-Vries-Gleichung (z.B. Solitonen): 
+        \begin{align*}
+            \partial_t u - 6 u \partial_x u + \partial_x^3 u = 0
+        \end{align*}
+    \item ...
+    \item[$\rightarrow$] iehe spezielle VOs im Master MSc Physik
+    \item[$\rightarrow$] meist numerische Lösung notwendig
+    \item[$\rightarrow$] Im Weiteren: Einschränkung auf \underline{lineare} PDGen (in $\alpha, \beta, \gamma$, und $h$ nur mit Termen linear in $u, u_x, u_y$)
+\end{itemize}
+Klassifikation von PDGen 2. Ordnung mit \underline{konstanten} Koeffizienten:
+\begin{itemize}
+    \item elliptisch:
+        \begin{align*}
+            \beta^2 - \alpha \gamma < 0
+        \end{align*}
+        $\rightarrow$ Z.B. Poisson-Gleichung:
+        \begin{align*}
+            \Delta u = h
+        \end{align*}
+    \item parabolisch: 
+        \begin{align*}
+            \beta^2 - \alpha \gamma = 0
+        \end{align*}
+        $\rightarrow$ Z.B. Diffusions-Gleichung:
+        \begin{align*}
+            \partial_t u = a \Delta u
+        \end{align*}
+    \item hyperbolisch: 
+        \begin{align*}
+            \beta^2 - \alpha \gamma > 0
+        \end{align*}
+        $\rightarrow$ Z.B. Wellengleichung: 
+        \begin{align*}
+            \partial_t^2 u = c^2 \Delta u
+        \end{align*}
+\end{itemize}
+(In \underline{Analogie} zu Klassifikation von Kegelschnitten: 
+\begin{align*}
+    \alpha x^2 + \beta x y + \gamma y^2 = h
+\end{align*}
+.) ("Hauptteil": 
+\begin{align*}
+    A u \equiv \sum\limits_{i, j = 1}^d a_{i,j} u_{x_i x_j} \implies \det A = - \beta^2 + \alpha \gamma
+\end{align*}
+)
+\subsubsection{Anfangs- und Randbedingungen}
+\begin{enumerate}
+    \item zeitabhängige PDGen: Anfangsbedingung
+        \begin{align*}
+            u(\vec{x}, t=t_0) = u_0(\vec{x})
+        \end{align*}
+        + Randbedingungen
+    \item Randbedingungen: bei Lösen der PDG in Gebiet $G$ mit Rand $C$ 
+        \includegraphics[height=2.5cm]{mm2-09/01.png}
+        \begin{itemize}
+            \item Dirichtet Randbedingung:
+                \begin{align*}
+                    u(\vec{x})|_C \equiv f(\vec{x})
+                \end{align*}
+            \item Neumann-Randbedingung
+                \begin{align*}
+                    \frac{\partial u}{\partial \vec{n}}|_C = \vec{n} \vec{\nabla} u|_C \equiv f(\vec{x})
+                \end{align*}
+                mit Normalvektor $\vec{n}$  zu $C$ (lokal)
+            \item Robin-Randbedinung: gemischt:
+                \begin{align*}
+                    \frac{\partial u}{\partial \vec{n}}|_C + \sigma u|_C=\equiv f(\vec{x})
+                \end{align*}
+        \end{itemize}
+        (Bei Neumann-Randbedingung: Lösung nur bis auf eine additive Konstante bestimmt; z.B. kein Potential)
+\end{enumerate}
+\subsection{Wohlgestellte Probleme:}
+\begin{enumerate}
+    \item Existenz einer Lösung
+    \item Eindeutigkeit der Lösung
+    \item Robustheit der Lösung (stetig Abhängikeit von Einzugsdaten)
+\end{enumerate}
+$\Leftrightarrow$ erfordet passende Anfangs-/Randbedingung für PDGen. Sonst $\rightarrow$ schlecht bzw. inkorrekt gestellt. Bewei der Existenz einer Lösung: i.a. nicht trivial ... . Beweis der Eindeutigkeit: Annahme zweier Lösungen $u_1, u_2$ bei gleichen Anfangs-/Randbedinungen $\rightarrow$ zeigen dass 
+\begin{align*}
+    u_1 = u_2
+\end{align*}
+nur möglich.
+\subsubsection{Lösungsmethoden:} nur in wenigen Fällen exakte Rezepte anwendbar.
+\begin{enumerate}
+    \item Analystische Verfahren
+        \begin{itemize}
+            \item Integral-Darstellung (nur selten möglich)
+            \item Integral-Transformation (z.B: Fouerie-Transformation)
+            \item Separation der Variablen 
+                \begin{align*}
+                    u(x,y,t) \equiv F(x) G(y) T(t)
+                \end{align*}
+        \end{itemize}
+    \item Numerische verfahren: $\rightarrow$ viele Methoden, hier ausgewählte Beispiele.
+\end{enumerate}
